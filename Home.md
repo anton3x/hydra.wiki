@@ -21,3 +21,12 @@ The main objective of the project is to organize and manage a personal collectio
 ## What are the technologies involved?
 
 Hydra uses _Electron_ to create a cross-platform desktop application and _Node.js_ for backend functionality. The user interface is developed with _React_, and the project uses _TypeScript_ to structure and maintain the codebase. These technologies allow Hydra to provide a modern and extensible desktop application.
+
+## Development phase vs maintenance/evolution phase
+The project appears to be in an active development phase, with continuous updates, new features, and improvements being added regularly, rather than only minor maintenance.
+
+## Are there many issues to fix?
+There are many open issues in the repository, including bug reports and feature requests, indicating that there is still ongoing work to be done.
+
+To review the full backlog, see the issue tracker:
+https://github.com/hydralauncher/hydra/issues
