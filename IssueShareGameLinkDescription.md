@@ -169,29 +169,7 @@ On the recipient side:
 3. if the repack exists locally, Hydra marks it as shared
 4. if it does not exist locally and `sourceUrl` is available, Hydra offers the add-source action
 
-## Current limitations
-
-The current implementation intentionally keeps the behavior minimal and aligned with existing flows.
-
-- Hydra does not automatically add missing sources
-- Hydra does not automatically return to the game page after the user adds a source
-- Hydra does not auto-start a download from the shared link
-- Hydra highlights the shared repack only when that repack is already available locally
-
-These choices keep the flow predictable and reuse the current application behavior.
-
 ## Diagram
 
 <img width="1028" height="1266" alt="image" src="https://github.com/user-attachments/assets/9e7804cf-f611-40ac-bfd1-4b365b2e7a2f" />
 
-## Benefits
-
-- allows users to share a specific repack, not only a game page
-- reuses Hydra's existing `hydralauncher://` protocol
-- reuses the existing add-download-source flow
-- keeps the deep-link parser strict by forwarding only supported query params
-- improves discoverability of the correct repack for the recipient
-
-## Summary
-
-This fix introduces a deep-link-based repack sharing flow built on Hydra's current architecture. A sender can copy a link for the repack used in a game download, and the recipient can open that link directly in Hydra. If the shared repack is available locally, Hydra marks it in the repacks modal. If the required source is missing, Hydra shows a clear add-source call to action using the existing source installation flow.
