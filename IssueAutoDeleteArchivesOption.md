@@ -16,13 +16,13 @@ lozengelover also mentions that for most users, keeping the archive files is mos
 
 Based on that conversation and our personal codebase investigation, we were able to infer the following:
 - [ ] after extraction, a dialog appears prompting the user whether they would like to delete files
-- [ ] there is currently an account-level user preference for whether users would like to automatically extract files upon download
+- [ ] there is currently an account-level user preference for whether users would like to extract files upon download automatically
 - [ ] there is a per-download override that the user can change for the previous point (this setting appears on a dialog, defaults to the values in the user preference, and does not change the actual saved preference value - only for that specific download)
 - [ ] (some) users would benefit from having a global option that automatically deletes archives, without being bothered by the prompt
 - [ ] (for most users) archive files are mostly non-useful after initial extraction
 
 
-And based on the previous assumption, we could deriver the following requirements:
+And based on the previous assumption, we could derive the following requirements:
 - [ ] there should be an account-level user preference that automatically deletes archives upon extraction
 - [ ] this preference should work seamlessly with the other existing options (auto extract user setting and auto extract per-download override)
 
@@ -34,15 +34,23 @@ And based on the previous assumption, we could deriver the following requirement
 
 `settings-context-downloads.tsx` - react component that contains the downloads setting subsection
 
-`level.types.ts` - helper module that includes typescript types declaration to be used everywhere else
+`level.types.ts` - helper module that includes typescript types declarations to be used everywhere else
 
 Some other, yet less relevant, pertinent source code files include:
 
-`settings-behavior.tsx` - react component that seems to contain a settings panel, similar to `settings-context-downloads.tsx`, but containing all sections. Despite appearing to be legacy (0 usages across the project), it was identified that many of the most active project contributors were actively making changes on this file (alongside other more specific panels), and for that reason, we considered this component as well when making changes
+`settings-behavior.tsx` - react component that seems to contain a settings panel, similar to `settings-context-downloads.tsx`, but containing all sections. Despite appearing to be legacy (0 usages across the project), it was identified that many of the most active project contributors were actively making changes to this file (alongside other more specific panels), and for that reason, we considered this component as well when making changes
 
-`translation.json` - base user facing text file. Defines text snippets that are used across the codebase. All languages available (internalization) default to this file when they don't have a specific translation key. Some other translations, that we were comfortable doing (PT-PT and PT-BR), were also considered when we added changes
+`translation.json` - base user-facing text file. Defines text snippets that are used across the codebase. All languages available (internalization) default to this file when they don't have a specific translation key. Some other translations, which we were comfortable doing (PT-PT and PT-BR), were also considered when we added changes
 
 ## Design of the fix
+
+The fix was quite straightforward - utility functions for deleting archives already existed, used by the already existing prompt dialog. 
+
+As for adding the option in the settings, it was also fairly simple, as it relied mostly on already built components and we could simply copy most of what was already done.
+
+Therefore, the scope of what was added can be considered an extension of what had already been built into the codebase and, for that reason, was quite easy to implement - almost like just wiring things up together.
+
+However, one problem that we had was that, because of the way the application was built, the process that was previously triggering archive files deletion was not the main one, and therefore relied on an electron IPC event for inter-process communication. Our change, o
 
 ## Source code fix
 
@@ -50,10 +58,9 @@ Some other, yet less relevant, pertinent source code files include:
 
 A pull request containing the source code added and changed was opened at https://github.com/hydralauncher/hydra/pull/2156
 
-It is currently open for reviewing, and the description includes: 
+It is currently open for review, and the description includes: 
 - a reference to the original issue (https://github.com/hydralauncher/hydra/issues/2112)
 - a description of what was added (a new user setting that includes the new auto delete archives behavior)
 - all different behaviors that can happen regarding this feature, depending on user settings/choices, including a summary of what will happen with the new changes
-- a small implementation note
-
+- a small implementation note regarding the new wrapped function mentioned in **Design of the fix** section
 
