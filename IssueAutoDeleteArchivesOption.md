@@ -50,7 +50,9 @@ As for adding the option in the settings, it was also fairly simple, as it relie
 
 Therefore, the scope of what was added can be considered an extension of what had already been built into the codebase and, for that reason, was quite easy to implement - almost like just wiring things up together.
 
-However, one problem that we had was that, because of the way the application was built, the process that was previously triggering archive files deletion was not the main one, and therefore relied on an electron IPC event for inter-process communication. Our change, o
+However, one problem that we had was that, because of the way the application was built, the process that was previously triggering the deletion of archive files was not the main one, and therefore relied on an electron IPC event for inter-process communication. For our change, we would already be on the main process when we would be deleting the archives, and for that reason, we did not need to send the IPC event as a function parameter.
+
+For that reason, we made globally available (by exporting from the typescript module) a function that just required the information on the files to delete, while registering to the IPC handler a wrapped version of it that accepts the IPC event as a parameter, just like it was being done before. The decision to implement the change this way was mostly influenced by the remaining codebase functions regarding this matter, that follow a similar pattern.
 
 ## Source code fix
 
