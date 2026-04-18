@@ -64,5 +64,5 @@ It is currently open for review, and the description includes:
 - a reference to the original issue (https://github.com/hydralauncher/hydra/issues/2112)
 - a description of what was added (a new user setting that includes the new auto delete archives behavior)
 - all different behaviors that can happen regarding this feature, depending on user settings/choices, including a summary of what will happen with the new changes
-- a small implementation note regarding the new wrapped function mentioned in **Design of the fix** section
+- a small implementation note regarding the new wrapped function mentioned in **Source code fix** section
 
