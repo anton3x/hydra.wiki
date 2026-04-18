@@ -1,0 +1,59 @@
+# Option for auto-deleting archives once game file is extracted
+
+This Wiki page describes one of the three issues that our group analyzed and fixed - in this case, the issue is a small feature request to add a new option for automatically deleting leftover game archive files once they are extracted.
+
+## Issue
+
+https://github.com/hydralauncher/hydra/issues/2112
+
+## Requirements
+
+[lozengelover](https://github.com/lozengelover) mentions in the issue they opened (linked above) that they would like to have a feature for automatically deleting archive files once their content is extracted.
+
+After a small discussion with one of the active contributors of the project, he reinforces that while a prompt asking whether the user would like to delete the archives appears upon extraction, this feature is still valuable to some users. They argue that the prompt can be missed, especially when downloading multiple games at once, and that the user can end up with a lot of junk in their storage.
+
+lozengelover also mentions that for most users, keeping the archive files is mostly pointless.
+
+Based on that conversation and our personal codebase investigation, we were able to infer the following:
+- [ ] after extraction, a dialog appears prompting the user whether they would like to delete files
+- [ ] there is currently an account-level user preference for whether users would like to automatically extract files upon download
+- [ ] there is a per-download override that the user can change for the previous point (this setting appears on a dialog, defaults to the values in the user preference, and does not change the actual saved preference value - only for that specific download)
+- [ ] (some) users would benefit from having a global option that automatically deletes archives, without being bothered by the prompt
+- [ ] (for most users) archive files are mostly non-useful after initial extraction
+
+
+And based on the previous assumption, we could deriver the following requirements:
+- [ ] there should be an account-level user preference that automatically deletes archives upon extraction
+- [ ] this preference should work seamlessly with the other existing options (auto extract user setting and auto extract per-download override)
+
+## Relevant source code files
+
+`delete-archive.ts` - typescript module that contains existing logic for deleting archive files
+ 
+`game-files-manager.ts` - typescript module that contains logic for extracting files, among others (not relevant for us)
+
+`settings-context-downloads.tsx` - react component that contains the downloads setting subsection
+
+`level.types.ts` - helper module that includes typescript types declaration to be used everywhere else
+
+Some other, yet less relevant, pertinent source code files include:
+
+`settings-behavior.tsx` - react component that seems to contain a settings panel, similar to `settings-context-downloads.tsx`, but containing all sections. Despite appearing to be legacy (0 usages across the project), it was identified that many of the most active project contributors were actively making changes on this file (alongside other more specific panels), and for that reason, we considered this component as well when making changes
+
+`translation.json` - base user facing text file. Defines text snippets that are used across the codebase. All languages available (internalization) default to this file when they don't have a specific translation key. Some other translations, that we were comfortable doing (PT-PT and PT-BR), were also considered when we added changes
+
+## Design of the fix
+
+## Source code fix
+
+## Fix submission
+
+A pull request containing the source code added and changed was opened at https://github.com/hydralauncher/hydra/pull/2156
+
+It is currently open for reviewing, and the description includes: 
+- a reference to the original issue (https://github.com/hydralauncher/hydra/issues/2112)
+- a description of what was added (a new user setting that includes the new auto delete archives behavior)
+- all different behaviors that can happen regarding this feature, depending on user settings/choices, including a summary of what will happen with the new changes
+- a small implementation note
+
+
