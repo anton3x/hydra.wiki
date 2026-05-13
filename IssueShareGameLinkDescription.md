@@ -173,3 +173,15 @@ On the recipient side:
 
 <img width="1028" height="1266" alt="image" src="https://github.com/user-attachments/assets/9e7804cf-f611-40ac-bfd1-4b365b2e7a2f" />
 
+## Fix submission
+After the application behavior validation, a pull request containing the source code added and changed was opened at https://github.com/hydralauncher/hydra/pull/2149
+
+It is currently open for review, and the description includes:
+
+* a reference to the original issue: https://github.com/hydralauncher/hydra/issues/1994
+* a description of the new share game link to a friend behavior
+* the new hydralauncher://game?... deep link format
+* an explanation of how Hydra identifies the shared repack using repackId
+* an explanation of how Hydra uses sourceUrl when the recipient does not have the required download source configured
+* a summary of the sender and recipient flows
+* implementation notes about the main-process deep link handling, game details routing, repacks modal behavior, and reuse of the existing add-download-source flow
