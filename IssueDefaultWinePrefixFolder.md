@@ -175,6 +175,7 @@ This behavior matches the intended scope of the pull request:
 
 ## Fix submission
 
+
 The issue is tracked at:
 
 https://github.com/hydralauncher/hydra/issues/2223
