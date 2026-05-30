@@ -175,10 +175,11 @@ This behavior matches the intended scope of the pull request:
 
 ## Fix submission
 
-
 The issue is tracked at:
 
 https://github.com/hydralauncher/hydra/issues/2223
+
+The pull request was accepted by the maintainers, although it has not been merged yet.
 
 The implementation was submitted in:
 
